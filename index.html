@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#167 SQL Database Playground — Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="11" rx="16" ry="6" fill="#e8c476"/><path d="M8 11v26c0 3.3 7.2 6 16 6s16-2.7 16-6V11c0 3.3-7.2 6-16 6S8 14.3 8 11z" fill="#7a2e2e"/><path d="M8 24c0 3.3 7.2 6 16 6s16-2.7 16-6" fill="none" stroke="#e8c476" stroke-width="2.6"/></svg>
+    <div>
+      <h1>QueryBench</h1>
+      <p class="sub">#167 · SQL Database Playground · <span class="lvl">Advanced</span></p>
+    </div>
+  </div>
+  <div class="head-stats">
+    <div><strong id="statTables">0</strong><span>Tables</span></div>
+    <div><strong id="statRows">0</strong><span>Rows</span></div>
+    <div><strong id="statQueries">0</strong><span>Queries run</span></div>
+  </div>
+</header>
+
+<div class="strip">A real mini SQL engine running in this page (tokenizer + parser + executor written for this project). Your database is stored only in this browser. It is a learning subset of SQL — limits are listed honestly at the bottom.</div>
+
+<main class="layout">
+  <aside class="side">
+    <section class="panel">
+      <div class="panel-head"><h2>Schema</h2><button id="btnReset" class="mini" type="button">Reset sample DB</button></div>
+      <div id="schema"></div>
+      <p id="schemaEmpty" class="muted" hidden>No tables. Run a CREATE TABLE statement or reset the sample DB.</p>
+    </section>
+    <section class="panel">
+      <h2>Saved queries</h2>
+      <div class="save-row">
+        <input id="saveName" type="text" placeholder="Name for current query" aria-label="Saved query name">
+        <button id="btnSaveQuery" class="mini solid" type="button">Save</button>
+      </div>
+      <div id="saved" class="side-list"></div>
+      <p id="savedEmpty" class="muted small">No saved queries yet.</p>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>History</h2><button id="btnClearHistory" class="mini" type="button">Clear</button></div>
+      <div id="history" class="side-list"></div>
+      <p id="historyEmpty" class="muted small">No queries run yet.</p>
+    </section>
+    <section class="panel">
+      <h2>Database file</h2>
+      <div class="save-row">
+        <button id="btnExportDb" class="mini" type="button">Export DB JSON</button>
+        <label class="mini file-label" for="importFile">Import DB</label>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p class="muted small">Export/import the whole playground database as JSON.</p>
+    </section>
+  </aside>
+
+  <section class="main-pane">
+    <div class="editor-tools">
+      <label class="examples-label">Examples
+        <select id="examples" aria-label="Example queries">
+          <option value="">Choose an example...</option>
+        </select>
+      </label>
+      <span class="spacer"></span>
+      <span class="muted small">Ctrl+Enter to run · multiple statements separated by ;</span>
+      <button id="btnClearEditor" class="mini" type="button">Clear</button>
+      <button id="btnRun" class="run" type="button">Run query</button>
+    </div>
+    <textarea id="editor" rows="9" spellcheck="false" aria-label="SQL editor">SELECT s.name, s.city, c.title, e.grade
+FROM enrollments e
+JOIN students s ON e.student_id = s.id
+JOIN courses c ON e.course_id = c.id
+ORDER BY s.name;</textarea>
+
+    <div id="message" class="message" role="status" hidden></div>
+
+    <section class="panel results-panel" aria-label="Query results">
+      <div class="panel-head">
+        <h2>Results</h2>
+        <span id="resultMeta" class="muted small">Run a query to see results here.</span>
+        <span class="spacer"></span>
+        <button id="btnExportCsv" class="mini" type="button" disabled>Export CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table id="results" hidden></table>
+        <p id="resultsEmpty" class="muted">No result set yet.</p>
+      </div>
+    </section>
+
+    <section class="panel limits">
+      <h2>Supported SQL (honest limits)</h2>
+      <div class="limits-grid">
+        <div>
+          <h3>Works</h3>
+          <ul>
+            <li>CREATE TABLE (INT, REAL, TEXT, BOOLEAN, PRIMARY KEY, NOT NULL, IF NOT EXISTS), DROP TABLE, ALTER TABLE ADD COLUMN</li>
+            <li>INSERT single/multi-row with type, NOT NULL and primary-key checks</li>
+            <li>SELECT with WHERE (AND/OR/NOT, comparisons, IS NULL, LIKE, IN, BETWEEN, arithmetic), DISTINCT, ORDER BY, LIMIT/OFFSET</li>
+            <li>JOIN and LEFT JOIN (chainable), table aliases, column aliases</li>
+            <li>COUNT / SUM / AVG / MIN / MAX with GROUP BY and HAVING</li>
+            <li>UPDATE and DELETE with WHERE, SHOW TABLES, DESCRIBE table</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Not supported</h3>
+          <ul>
+            <li>Subqueries, UNION, views, triggers, transactions, foreign-key enforcement</li>
+            <li>INSERT INTO ... SELECT, functions other than the 5 aggregates, dates</li>
+            <li>Indexes and query planning — rows are scanned in memory, fine for learning-size data</li>
+          </ul>
+          <p class="muted small">Invalid SQL returns a specific error message instead of guessing.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>QueryBench · #167 SQL Database Playground · Advanced · Real in-browser engine, learning subset</span>
+  <span class="credit">Built by MITHAIGHAR TOUFIQ</span>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
